@@ -1,3 +1,4 @@
+import { routeBenModules } from "./ben-modules.js";
 import { evaluatePaperSignal } from "./paper-engine.js";
 const cors = {
   "Access-Control-Allow-Origin": "https://3pitribahgiajaya.github.io",
@@ -43,6 +44,8 @@ export default {
   if(req.method==="OPTIONS") return new Response(null,{headers:cors});
   const u=new URL(req.url);
   try {
+   const benModuleResponse = await routeBenModules(req, env, cors);
+   if (benModuleResponse) return benModuleResponse;
    if(u.pathname==="/health" && req.method==="GET") return json({ok:true,service:"BEN AI INDODAX",mode:env.BEN_LIVE_TRADING_ENABLED==="true"?"LIVE_ARMED":"SAFE_SETUP",liveOrders:env.BEN_LIVE_TRADING_ENABLED==="true",approvalRequired:true,withdrawals:false});
    if(u.pathname==="/paper/evaluate" && req.method==="POST") {
     // Paper-only evaluation. This endpoint cannot read balances or place exchange orders.
