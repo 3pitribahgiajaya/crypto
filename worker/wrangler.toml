@@ -5,8 +5,15 @@ compatibility_date = "2026-11-22"
 [vars]
 BEN_LIVE_TRADING_ENABLED = "false"
 BEN_MAX_ORDER_QTY = "0.0001"
+BEN_MAX_MARKET_BUY_IDR = "50000"
 
-# Add secrets with: npx wrangler secret put INDODAX_API_KEY
-# npx wrangler secret put INDODAX_API_SECRET
+# Provision a D1 database first, then uncomment and replace database_id:
+# [[d1_databases]]
+# binding = "BEN_DB"
+# database_name = "ben-ai-data"
+# database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
+# migrations_dir = "migrations"
+
+# Secrets must be configured with Wrangler; never commit values:
 # npx wrangler secret put BEN_DASH_TOKEN
-# Never commit API secrets to this repository.
+# Exchange secrets are intentionally not needed for paper-only phase.
